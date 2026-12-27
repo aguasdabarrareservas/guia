@@ -201,6 +201,7 @@ window.CONTEUDO.pt = {
     nota: "Você está hospedado(a) no quarto informado na sua chave. Todos os quartos seguem o mesmo padrão de conforto e comodidade.",
     marcar: "Este é o meu quarto",
     atual: "Seu quarto",
+    foto: "Foto do quarto {quarto}",
     textos: {
       "Brisa": "O quarto Brisa é um espaço pensado para trazer leveza, descanso e aquela sensação de tranquilidade que acompanha os dias perto do mar.",
       "Maré": "O quarto Maré é inspirado no ritmo calmo e constante do mar, ideal para desacelerar e aproveitar cada momento da estadia.",

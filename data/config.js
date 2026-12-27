@@ -57,12 +57,20 @@ window.CONFIG = {
   // Coral, Lua e Sol já têm texto em pt.js e es.js: para ativar, basta incluir o nome aqui.
   quartos: ["Brisa", "Maré", "Onda", "Areia", "Praia"],
 
+  // Foto de cada quarto (arquivo em assets/images). Vazio = o quarto aparece só com o texto.
+  fotosQuartos: {
+    "Brisa": "quarto-brisa.webp",
+    "Maré":  "quarto-mare.webp",
+    "Onda":  "quarto-onda-areia.webp",
+    "Areia": "quarto-onda-areia.webp",
+    "Praia": "quarto.webp"
+  },
+
   // ----- Fotos gerais (arquivos da pasta assets/images) -----
   fotos: {
     capa: "hero-maragogi.webp",
     explorar: "praia.webp",
     explorarTopo: "vista-maragogi.webp",
-    quarto: "quarto.webp",
     casa: "area-externa.webp",
     cozinha: "cozinha.webp",
     boasVindas: "mesa.webp",

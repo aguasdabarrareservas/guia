@@ -174,6 +174,7 @@ main > .titulo-hora { margin-top: 0; font-size: 1.625rem; }
 .quartos { display: grid; gap: 0 32px; margin-bottom: 20px; }
 .quartos li { padding: 20px 0; border-bottom: 1px solid var(--areia-linha); }
 .quartos h2 { font-size: 1.75rem; color: var(--azul-profundo); }
+.quartos .foto { width: 100%; height: 210px; object-fit: cover; border-radius: 18px; margin-bottom: 14px; }
 .quartos p { margin-bottom: 12px; }
 .quartos .atual { padding: 20px; border: 0; border-radius: 18px; background: var(--azul-claro); }
 .selo { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 9px; margin-bottom: 10px; border-radius: 18px; background: var(--borboleta); font-size: .9375rem; font-weight: 600; }

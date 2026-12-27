@@ -91,12 +91,13 @@
   }
 
   // ---------- Hospedagem ----------
+  const fotoQuarto = (q) => foto((C.fotosQuartos || {})[q], T().quartos.foto.replace("{quarto}", q));
   function hospedagem() {
     const t = T().hospedagem, i = t.itens;
     const icones = { chegada: ["checkin", "chave"], wifi: ["wifi", "wifi"], casa: ["casa", "casa"], cozinha: ["cozinha", "cozinha"], regras: ["regras", "regras"], saber: ["saber", "saber"], localizacao: ["localizacao", "perto"], quartos: ["quartos", "hospedagem"], anfitrioes: ["anfitrioes", "anfitrioes"], faq: ["faq", "pergunta"] };
     return topo(t.titulo, "folha.png") + `
       <div class="duas">
-        <figure class="figura">${foto(C.fotos.quarto, "")}
+        <figure class="figura">${App.quarto ? fotoQuarto(App.quarto) : foto(C.fotos.casa, "")}
           ${App.quarto ? `<figcaption><strong>${t.seuQuarto}: ${App.quarto}</strong>${T().quartos.textos[App.quarto] || ""}</figcaption>` : ""}</figure>
         <ul class="linhas">${Object.keys(icones).map((k) => linha(icones[k][0], icones[k][1], i[k][0], i[k][1])).join("")}</ul>
       </div>`;
@@ -148,7 +149,7 @@
     const t = T().quartos;
     return topo(t.titulo, "flor.png") + `<p class="intro">${t.nota}</p>
       <ul class="quartos">${C.quartos.map((q) => `
-        <li class="${q === App.quarto ? "atual" : ""}"><h2>${q}</h2><p>${t.textos[q] || ""}</p>
+        <li class="${q === App.quarto ? "atual" : ""}">${fotoQuarto(q)}<h2>${q}</h2><p>${t.textos[q] || ""}</p>
         ${q === App.quarto ? `<span class="selo">${ico("ok")}${t.atual}</span>` : `<button class="botao contorno" type="button" data-quarto="${attr(q)}" aria-label="${attr(t.marcar + ": " + q)}">${t.marcar}</button>`}</li>`).join("")}</ul>
       <p class="nota">${t.intro}</p>`;
   }

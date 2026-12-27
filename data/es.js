@@ -199,6 +199,7 @@ window.CONTEUDO.es = {
     nota: "Tu habitación es la indicada en tu llave. Todas las habitaciones tienen el mismo nivel de confort y comodidades.",
     marcar: "Esta es mi habitación",
     atual: "Tu habitación",
+    foto: "Foto de la habitación {quarto}",
     textos: {
       "Brisa": "La habitación Brisa fue pensada para brindarte ligereza, descanso y esa tranquilidad de los días junto al mar.",
       "Maré": "La habitación Maré (marea), inspirada en el ritmo tranquilo y constante del mar, es ideal para desconectar y disfrutar cada momento de tu estancia.",
