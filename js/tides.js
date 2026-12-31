@@ -17,7 +17,9 @@
   const loc = () => (App.idioma === "es" ? "es" : "pt-BR");
   const min = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3));
   const hhmm = (n) => String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
-  const metros = (n) => n.toFixed(2).replace(".", ",").replace("-", "−") + " m";
+  // A maré é falada com uma casa: 0.0, 0.1, 0.2... As avaliações usam o mesmo número que aparece na tela.
+  const arred = (n) => Math.round(n * 10) / 10 + 0;
+  const mare = (n) => arred(n).toFixed(1);
   const somar = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
   const data = (d, op) => new Intl.DateTimeFormat(loc(), Object.assign({ timeZone: "UTC" }, op)).format(new Date(d + "T12:00:00Z"));
   // Data e hora de Maragogi, mesmo se o celular estiver em outro fuso
@@ -34,9 +36,10 @@
   }
   function avaliar(d, qual) {
     const c = C.criteriosMare[qual], m = menorNoHorario(d, c);
-    if (!m || m.altura > c.limite) return { nivel: "nao", m };
-    if (m.altura <= c.otima) return { nivel: "otima", m };
-    return { nivel: c.boa !== undefined && m.altura <= c.boa ? "boa" : "fraca", m };
+    const a = m && arred(m.altura);
+    if (!m || a > c.limite) return { nivel: "nao", m };
+    if (a <= c.otima) return { nivel: "otima", m };
+    return { nivel: c.boa !== undefined && a <= c.boa ? "boa" : "fraca", m };
   }
   App.mareAvaliar = avaliar; // usado também nos testes
 
@@ -47,7 +50,7 @@
     let d = n.dia, m = dias[d] && menorNoHorario(d, { das: "06:00", ate: "17:00" }), quando = t.resumoHoje;
     if (!m || min(m.hora) < n.minuto) { d = somar(n.dia, 1); m = dias[d] && menorNoHorario(d, { das: "06:00", ate: "17:00" }); quando = t.resumoAmanha; }
     if (!m) return "";
-    return `<a class="painel-mare" href="#/mare">${App.icone("mare")}<span><h2>${App.preencher(t.resumoHome, { dia: quando })}</h2><small>${t.piscinas}: ${t.niveis.piscinas[avaliar(d, "piscinas").nivel][0].toLowerCase()}</small></span><b>${m.hora}<small>${metros(m.altura)}</small></b></a>`;
+    return `<a class="painel-mare" href="#/mare">${App.icone("mare")}<span><h2>${App.preencher(t.resumoHome, { dia: quando })}</h2><small>${t.piscinas}: ${t.niveis.piscinas[avaliar(d, "piscinas").nivel][0].toLowerCase()}</small></span><b>${mare(m.altura)}<small>${App.preencher(t.as, { hora: m.hora })}</small></b></a>`;
   };
 
   // ---------- Curva entre as marés da véspera, do dia e do dia seguinte ----------
@@ -70,8 +73,8 @@
     const traco = pts.map(([a, b], i) => (i ? "L" : "M") + f(a) + " " + f(b)).join("");
     const area = `${traco}L${f(pts[pts.length - 1][0])} ${BASE + 8}L${f(pts[0][0])} ${BASE + 8}Z`;
     const marcas = dias[d].filter((m) => m.baixa).map((m) => {
-      const x = Math.min(L - 46, Math.max(46, px(min(m.hora))));
-      return `<circle cx="${f(px(min(m.hora)))}" cy="${f(py(m.altura))}" r="6"/><text x="${f(x)}" y="${f(py(m.altura) - 18)}">${m.hora}</text>`;
+      const x = Math.min(L - 84, Math.max(84, px(min(m.hora))));
+      return `<circle cx="${f(px(min(m.hora)))}" cy="${f(py(m.altura))}" r="6"/><text x="${f(x)}" y="${f(py(m.altura) - 18)}">${mare(m.altura)} ${App.preencher(T().as, { hora: m.hora })}</text>`;
     }).join("");
     const eixo = [3, 6, 9, 12, 15, 18, 21].map((x) => `<text x="${px(x * 60)}" y="${ALTO - 12}">${x}h</text>`).join("");
     return `<svg class="grafico" viewBox="0 0 ${L} ${ALTO}" role="img" aria-label="${T().grafico}">
@@ -100,20 +103,24 @@
         const m = menorNoHorario(d, JANELA), nv = avaliar(d, "piscinas").nivel;
         const agua = m ? Math.min(92, Math.max(6, (m.altura + 0.1) * 90)) : 92;
         const nome = d === n.dia ? t.hoje : data(d, { weekday: "short" }).replace(".", "");
-        const rotulo = `${data(d, { weekday: "long", day: "numeric", month: "long" })}. ${m ? `${t.baixa} ${m.hora}, ${metros(m.altura)}` : ""}. ${t.piscinas}: ${t.niveis.piscinas[nv][0]}`;
+        const rotulo = `${data(d, { weekday: "long", day: "numeric", month: "long" })}. ${m ? `${t.baixa} ${mare(m.altura)}, ${m.hora}` : ""}. ${t.piscinas}: ${t.niveis.piscinas[nv][0]}`;
         return `<button type="button" data-dia="${d}" aria-pressed="${d === escolhido}" aria-label="${rotulo}">
           <span class="s-nome">${nome}</span><b>${Number(d.slice(8))}</b>
           <span class="s-praia"><span class="s-agua" style="height:${agua.toFixed(0)}%"><svg viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M0 5C10 0 20 0 30 4S50 8 60 3V8H0Z"/></svg></span>${nv === "otima" || nv === "boa" ? `<span class="s-bom">${App.icone(nv === "otima" ? "estrela" : "ok")}</span>` : ""}</span>
-          <span class="s-hora">${m ? m.hora : "–"}</span></button>`;
+          <span class="s-altura">${m ? mare(m.altura) : "–"}</span><span class="s-hora">${m ? m.hora : ""}</span></button>`;
       }).join("")}</div>
-      <p class="legenda"><span>${t.legendaAreia} ${t.legendaSinais}</span><span class="chave">${App.icone("estrela")}${t.niveis.piscinas.otima[0]}</span><span class="chave">${App.icone("ok")}${t.niveis.piscinas.boa[0]}</span></p>`;
+      <p class="legenda"><span>${t.legendaAreia} ${t.legendaSinais}</span><span class="chave">${App.icone("estrela")}${t.niveis.piscinas.otima[0]}</span><span class="chave">${App.icone("ok")}${t.niveis.piscinas.boa[0]}</span></p>
+      <details class="todas como-ler"><summary><span>${t.lerTitulo}</span>${App.icone("seta")}</summary>
+        <p>${t.lerTexto}</p><p>${t.lerExemplo}</p>
+        <table class="tabela-ler"><tbody>${t.lerFaixas.map((f) => `<tr><th scope="row">${f[0]}</th><td><strong>${f[1]}</strong> ${f[2]}</td></tr>`).join("")}</tbody></table>
+        <p class="nota">${t.lerNota}</p></details>`;
   }
 
   function dia(n) {
     const t = T(), d = escolhido;
     const passeio = (q) => {
       const r = avaliar(d, q), tx = t.niveis[q][r.nivel];
-      const v = r.m ? { hora: r.m.hora, chegar: hhmm(Math.max(0, min(r.m.hora) - 60)) } : {};
+      const v = r.m ? { hora: r.m.hora, mare: mare(r.m.altura), chegar: hhmm(Math.max(0, min(r.m.hora) - 60)) } : {};
       return `<li class="n-${r.nivel}"><h3>${t[q]}</h3><p class="veredito">${App.icone(r.nivel === "otima" ? "estrela" : r.nivel === "boa" ? "ok" : r.nivel === "fraca" ? "alerta" : "saber")}${tx[0]}</p><p>${App.preencher(tx[1], v)}</p></li>`;
     };
     const c = C.criteriosMare.piscinas, ini = d > n.dia ? d : n.dia;
@@ -130,8 +137,8 @@
       <p class="nota dica">${t.arraste}</p>
       <ul class="vereditos">${passeio("moises")}${passeio("piscinas")}</ul>
       <details class="todas"><summary><span>${t.todas}</span>${App.icone("seta")}</summary>
-        <table class="tabela-mare"><tbody>${dias[d].map((x) => `<tr class="${x.baixa ? "baixa" : ""}"><th scope="row">${x.baixa ? t.baixa : t.alta}</th><td>${x.hora}</td><td>${metros(x.altura)}</td></tr>`).join("")}</tbody></table></details>
-      ${bons.length ? `<h2>${t.melhores}</h2><p>${t.melhoresTexto}</p><div class="melhores">${bons.map((b) => `<button type="button" data-dia="${b}" data-longe aria-pressed="${b === d}"><strong>${data(b, { weekday: "short" }).replace(".", "")} ${b.slice(8)}/${b.slice(5, 7)}</strong><span>${menorNoHorario(b, c).hora}</span></button>`).join("")}</div>` : ""}`;
+        <table class="tabela-mare"><tbody>${dias[d].map((x) => `<tr class="${x.baixa ? "baixa" : ""}"><th scope="row">${x.baixa ? t.baixa : t.alta}</th><td>${x.hora}</td><td>${mare(x.altura)}</td></tr>`).join("")}</tbody></table></details>
+      ${bons.length ? `<h2>${t.melhores}</h2><p>${t.melhoresTexto}</p><div class="melhores">${bons.map((b) => `<button type="button" data-dia="${b}" data-longe aria-pressed="${b === d}"><strong>${data(b, { weekday: "short" }).replace(".", "")} ${b.slice(8)}/${b.slice(5, 7)}</strong><span>${mare(menorNoHorario(b, c).altura)} ${App.preencher(t.as, { hora: menorNoHorario(b, c).hora })}</span></button>`).join("")}</div>` : ""}`;
   }
 
   App.mareTela = function (topo) {
@@ -162,9 +169,11 @@
         if (a === null) { leitura.textContent = hhmm(m); return; }
         cursor.setAttribute("transform", `translate(${px(m).toFixed(1)} 0)`);
         cursor.querySelector("circle").setAttribute("cy", py(a).toFixed(1));
+        // O texto da maré some enquanto o marcador passa por ele: o mesmo dado está no topo do gráfico.
+        raiz.querySelectorAll(".g-baixa text").forEach((x) => { x.style.visibility = Math.abs(x.getAttribute("x") - px(m)) < 100 ? "hidden" : ""; });
         const sentido = depois === null ? "" : depois > a ? t.subindo : t.descendo;
-        leitura.innerHTML = `<b>${hhmm(m)}</b><span>${metros(a)}</span><span>${sentido}</span>`;
-        regua.setAttribute("aria-valuetext", `${hhmm(m)}, ${metros(a)}, ${sentido}`);
+        leitura.innerHTML = `<b>${hhmm(m)}</b><span>${t.mare} <strong>${mare(a)}</strong></span><span>${sentido}</span>`;
+        regua.setAttribute("aria-valuetext", `${hhmm(m)}, ${t.mare} ${mare(a)}, ${sentido}`);
       };
       regua.addEventListener("input", mostrar);
       mostrar();

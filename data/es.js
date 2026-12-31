@@ -292,7 +292,8 @@ window.CONTEUDO.es = {
     resumoHome: "Marea baja {dia}",
     resumoHoje: "hoy", resumoAmanha: "mañana",
     semanaAnterior: "Semana anterior", proximaSemana: "Próxima semana", ate: "al",
-    legendaAreia: "Cuanta más arena, más baja la marea.",
+    as: "a las {hora}", mare: "marea",
+    legendaAreia: "El número es la altura de la marea: cuanto menor, más baja y más arena aparece.",
     legendaSinais: "Las señales son para las piscinas naturales:",
     arraste: "Desliza por el gráfico para ver la marea en cada hora. Las franjas oscuras son la noche.",
     subindo: "subiendo", descendo: "bajando",
@@ -301,17 +302,27 @@ window.CONTEUDO.es = {
     moises: "Caminho de Moisés",
     niveis: {
       piscinas: {
-        otima: ["Excelente día", "Marea muy baja, a las {hora}."],
-        boa: ["Buen día", "Marea baja a las {hora}."],
-        fraca: ["Día regular", "Marea baja a las {hora}, pero no tanto. Confirma con quien hace el paseo."],
+        otima: ["Excelente día", "Marea {mare} a las {hora}."],
+        boa: ["Buen día", "Marea {mare} a las {hora}."],
+        fraca: ["Día regular", "Marea {mare} a las {hora}, no tan baja. Confirma con quien hace el paseo."],
         nao: ["No recomendado", "La marea no baja lo suficiente en el horario de los paseos."]
       },
       moises: {
-        otima: ["Buen día", "Suele aparecer. Llega cerca de las {chegar}, una hora antes de la marea más baja ({hora})."],
-        fraca: ["Puede haber agua en el camino", "La marea más baja es a las {hora}. Pregunta en la playa antes de entrar."],
+        otima: ["Buen día", "Marea {mare} a las {hora}. Suele aparecer. Llega cerca de las {chegar}, una hora antes."],
+        fraca: ["Puede haber agua en el camino", "Marea {mare} a las {hora}. Pregunta en la playa antes de entrar."],
         nao: ["No recomendado", "La marea no baja lo suficiente durante el día."]
       }
     },
+    lerTitulo: "Cómo leer la marea",
+    lerTexto: "El número es la altura del mar en metros, con respecto a un nivel de referencia. Cuanto menor el número, más se retira el mar.",
+    lerExemplo: "Por ejemplo, “0.1 a las 10:29” quiere decir que a las 10:29 el mar llega al punto más bajo de ese período, con marea 0.1. Después vuelve a subir.",
+    lerFaixas: [
+      ["Hasta 0.2", "Muy baja.", "Buena para el Caminho de Moisés y para las piscinas naturales."],
+      ["0.3 a 0.5", "Baja.", "Buena para las piscinas. El Caminho puede tener agua o no aparecer."],
+      ["0.6", "Poco baja.", "Confirma con quien hace el paseo."],
+      ["0.7 o más", "Alta para los paseos.", "Mejor elegir otro día u horario."]
+    ],
+    lerNota: "Puede aparecer un número negativo, como -0.1: la marea está más baja todavía. El número no indica la profundidad del agua.",
     melhores: "Próximos mejores días",
     melhoresTexto: "Días con la marea más baja en el horario de los paseos.",
     todas: "Todas las mareas del día",

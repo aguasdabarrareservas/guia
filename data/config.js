@@ -28,10 +28,11 @@ window.CONFIG = {
   // ----- Tábua de marés -----
   // Os horários ficam em mares.js. Este é o link da tábua oficial.
   tabuaDeMares: "https://www.marinha.mil.br/chm/tabuas-de-mare-2027",
-  // Limites de altura (em metros) e horário para cada passeio. Ajuste pela experiência de vocês.
+  // Altura máxima da maré (0.1, 0.2, 0.3...) e horário para cada passeio. Ajuste pela experiência
+  // de vocês. Se mudar aqui, revise também "lerFaixas" em pt.js e es.js.
   criteriosMare: {
-    piscinas: { otima: 0.30, boa: 0.50, limite: 0.69, das: "06:00", ate: "15:00" },
-    moises:   { otima: 0.20, limite: 0.40, das: "06:00", ate: "16:00" }
+    piscinas: { otima: 0.3, boa: 0.5, limite: 0.6, das: "06:00", ate: "15:00" },
+    moises:   { otima: 0.2, limite: 0.4, das: "06:00", ate: "16:00" }
   },
 
   // ----- Contatos para passeios (WhatsApp só com números, 55 + DDD) -----

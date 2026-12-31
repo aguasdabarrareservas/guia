@@ -294,7 +294,8 @@ window.CONTEUDO.pt = {
     resumoHome: "Maré baixa {dia}",
     resumoHoje: "hoje", resumoAmanha: "amanhã",
     semanaAnterior: "Semana anterior", proximaSemana: "Próxima semana", ate: "a",
-    legendaAreia: "Quanto mais areia, mais baixa a maré.",
+    as: "às {hora}", mare: "maré",
+    legendaAreia: "O número é a altura da maré: quanto menor, mais baixa e mais areia aparece.",
     legendaSinais: "Os sinais valem para as piscinas naturais:",
     arraste: "Arraste pelo gráfico para ver a maré em cada hora. As faixas escuras são a noite.",
     subindo: "subindo", descendo: "descendo",
@@ -303,17 +304,27 @@ window.CONTEUDO.pt = {
     moises: "Caminho de Moisés",
     niveis: {
       piscinas: {
-        otima: ["Ótimo dia", "Maré bem baixa, às {hora}."],
-        boa: ["Bom dia", "Maré baixa às {hora}."],
-        fraca: ["Dia fraco", "Maré baixa às {hora}, mas não tanto. Confirme com quem faz o passeio."],
+        otima: ["Ótimo dia", "Maré {mare} às {hora}."],
+        boa: ["Bom dia", "Maré {mare} às {hora}."],
+        fraca: ["Dia fraco", "Maré {mare} às {hora}, não tão baixa. Confirme com quem faz o passeio."],
         nao: ["Não indicado", "A maré não baixa o suficiente no horário dos passeios."]
       },
       moises: {
-        otima: ["Bom dia", "Costuma aparecer. Chegue por volta das {chegar}, uma hora antes da maré mais baixa ({hora})."],
-        fraca: ["Pode ter água no caminho", "A maré mais baixa é às {hora}. Pergunte na praia antes de entrar."],
+        otima: ["Bom dia", "Maré {mare} às {hora}. Costuma aparecer. Chegue por volta das {chegar}, uma hora antes."],
+        fraca: ["Pode ter água no caminho", "Maré {mare} às {hora}. Pergunte na praia antes de entrar."],
         nao: ["Não indicado", "A maré não baixa o suficiente durante o dia."]
       }
     },
+    lerTitulo: "Como ler a maré",
+    lerTexto: "O número é a altura do mar em metros, em relação a um nível de referência. Quanto menor o número, mais o mar recua.",
+    lerExemplo: "Por exemplo, “0.1 às 10:29” quer dizer que às 10:29 o mar chega ao ponto mais baixo daquele período, com maré 0.1. Depois disso, ele volta a subir.",
+    lerFaixas: [
+      ["Até 0.2", "Muito baixa.", "Boa para o Caminho de Moisés e para as piscinas naturais."],
+      ["0.3 a 0.5", "Baixa.", "Boa para as piscinas. O Caminho pode ter água ou não aparecer."],
+      ["0.6", "Pouco baixa.", "Confirme com quem faz o passeio."],
+      ["0.7 ou mais", "Alta para os passeios.", "Melhor escolher outro dia ou horário."]
+    ],
+    lerNota: "Pode aparecer número negativo, como -0.1: a maré está mais baixa ainda. O número não indica a profundidade da água.",
     melhores: "Próximos melhores dias",
     melhoresTexto: "Dias com a maré mais baixa no horário dos passeios.",
     todas: "Todas as marés do dia",
