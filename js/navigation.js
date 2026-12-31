@@ -12,7 +12,7 @@
     $("inferior").innerHTML = [["inicio", "inicio"], ["hospedagem", "hospedagem"], ["explorar", "explorar"], ["comer", "comer"], ["ajuda", "ajuda"]]
       .map(([r, i]) => item(r, i, n[r], r === aceso)).join("");
     $("inferior").setAttribute("aria-label", t.ui.menu);
-    const grupo = { checkout: "checkin", passeios: "explorar", transporte: "explorar", beber: "comer", volte: "avaliacoes" };
+    const grupo = { checkout: "checkin", passeios: "explorar", mare: "explorar", transporte: "explorar", beber: "comer", delivery: "comer", volte: "avaliacoes" };
     const ligada = grupo[rota] || rota;
     $("lateral").innerHTML = `<a class="lateral-logo" href="#/inicio"><img src="assets/logo.svg" alt="Águas da Barra" width="196" height="35"></a>` + [
       ["inicio", "inicio", n.inicio], ["hospedagem", "hospedagem", a.hospedagem], ["checkin", "chave", a.chegada], ["wifi", "wifi", a.wifi],

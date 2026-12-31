@@ -26,7 +26,50 @@ window.CONFIG = {
   mapsHospedagem: "https://www.google.com/maps/place/%C3%81guas+da+Barra+-+Kitnet+-+R.+Sucupira+-+Barra+Grande,+Maragogi+-+AL,+57955-000/@-8.9808296,-35.1933781,15z/data=!4m6!3m5!1s0x70061927535815b:0x86c8f40c9208e7ab!8m2!3d-8.9808296!4d-35.1933781!16s%2Fg%2F11y1y_gcfv",
 
   // ----- Tábua de marés -----
-  tabuaDeMares: "https://www.tide-forecast.com/locations/Maragogi/forecasts/latest",
+  // Os horários ficam em mares.js. Este é o link da tábua oficial.
+  tabuaDeMares: "https://www.marinha.mil.br/chm/tabuas-de-mare-2027",
+  // Limites de altura (em metros) e horário para cada passeio. Ajuste pela experiência de vocês.
+  criteriosMare: {
+    piscinas: { otima: 0.30, boa: 0.50, limite: 0.69, das: "06:00", ate: "15:00" },
+    moises:   { otima: 0.20, limite: 0.40, das: "06:00", ate: "16:00" }
+  },
+
+  // ----- Contatos para passeios (WhatsApp só com números, 55 + DDD) -----
+  // O que cada um faz está em pt.js e es.js, na parte "contatosPasseios".
+  contatosPasseios: {
+    flavio:   { nome: "Flávio Rodrigo", whatsapp: "5582991286123", exibido: "(82) 99128-6123", instagram: "" },
+    rerysson: { nome: "Rerysson", whatsapp: "5582991406395", exibido: "(82) 99140-6395", instagram: "https://instagram.com/passeio_de_buggy_maragogi" },
+    izaquiel: { nome: "Izaquiel", whatsapp: "5582982184834", exibido: "(82) 98218-4834", instagram: "https://instagram.com/emmaragogi" },
+    fabio:    { nome: "Fábio", whatsapp: "5582994006029", exibido: "(82) 99400-6029", instagram: "" }
+  },
+
+  // ----- Delivery -----
+  ifood: "https://www.ifood.com.br",
+  // O tipo de cada um está em pt.js e es.js, na parte "delivery". Telefone vazio = não aparece.
+  // Com whatsapp preenchido (só números, 55 + DDD), aparece o botão de mensagem. Vazio = botão de ligar.
+  delivery: {
+    novaOpcao: { nome: "Pizzaria Nova Opção", telefone: "(82) 98143-5887", whatsapp: "5582981435887", instagram: "https://instagram.com/pizzaria_nova_opc" },
+    johnnySmash: { nome: "Johnny Smash Burger", telefone: "(82) 98200-2030", whatsapp: "5582982002030", instagram: "https://www.instagram.com/johnnysmashburger" },
+    barao:     { nome: "Barão Burguer", telefone: "(82) 99369-3278", whatsapp: "5582993693278", instagram: "https://instagram.com/baraoburgueer_" },
+    beerHouse: { nome: "Beer House", telefone: "(82) 98192-8434", whatsapp: "5582981928434", instagram: "https://instagram.com/beerhousemaragogi" },
+    thiago:    { nome: "Thiago Sushi", telefone: "(81) 98593-0843", whatsapp: "5581985930843", instagram: "https://www.instagram.com/sushiduthiagogarden" },
+    oliver:    { nome: "Oliver Sushi", telefone: "(82) 99106-7544", whatsapp: "5582991067544", instagram: "https://instagram.com/oliver_sushi_maragogi" },
+    bigDog:    { nome: "Big Dog Madrugada", telefone: "(82) 98160-5355", whatsapp: "5582981605355", instagram: "https://instagram.com/bigdogmadrugada" },
+    amaral:    { nome: "Mercadinho do Amaral", telefone: "(81) 98735-1228", whatsapp: "5581987351228", instagram: "" },
+    farmacia:  { nome: "Farmácia Santa Sophia", telefone: "(82) 99179-9042", whatsapp: "5582991799042", instagram: "" }
+  },
+
+  // ----- Entrada da TV em cada quarto (vazio = o guia não informa o número) -----
+  tvEntrada: {
+    "Brisa": "HDMI 3",
+    "Maré":  "HDMI 1",
+    "Onda":  "HDMI 1",
+    "Areia": "HDMI 1",
+    "Praia": "HDMI 3"
+  },
+
+  // ----- Favoritos dos anfitriões (ganham um selo e aparecem primeiro) -----
+  favoritos: ["manoa", "bolachas", "russo", "avenida"],
 
   // ----- Avaliações -----
   // O manual só traz link de avaliação do Google. Nos outros dois, o hóspede avalia
@@ -94,7 +137,8 @@ window.CONFIG = {
     pontaDeMangue: { maps: "https://www.google.com/maps/search/?api=1&query=Praia%20Ponta%20de%20Mangue%2C%20Maragogi%20-%20AL" },
 
     // Passeios
-    piscinas:   { foto: "piscinas-naturais.webp", mare: true },
+    piscinas:   { foto: "piscinas-naturais.webp", mare: true, semMapa: true },
+    buggy:      { foto: "", semMapa: true },
     moises:     { foto: "caminho-de-moises.webp", mare: true, maps: "https://www.google.com/maps/search/?api=1&query=Caminho%20de%20Mois%C3%A9s%2C%20Maragogi%20-%20AL" },
     mirante:    { foto: "vista-maragogi.webp", maps: "https://www.google.com/maps/search/?api=1&query=Mirante%20Alto%20do%20Cruzeiro%2C%20Maragogi%20-%20AL" },
 

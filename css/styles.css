@@ -213,17 +213,100 @@ blockquote { padding-left: 18px; border-left: 3px solid var(--borboleta); font-s
 .acordeao details > div { padding-bottom: 18px; }
 .acordeao p { margin-bottom: 12px; }
 
+/* ---------- Maré ---------- */
+.painel-mare { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 18px; background: var(--azul-claro); }
+.painel-mare > .ico { width: 34px; height: 34px; color: var(--azul-profundo); }
+.painel-mare > span { flex: 1; }
+.painel-mare small { display: block; font: 400 .9375rem/1.35 var(--texto); color: var(--cafe); }
+.painel-mare b { font: 600 1.875rem/1.05 var(--titulo); color: var(--azul-profundo); text-align: right; }
+.outra-data { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; font-weight: 600; line-height: 1.3; }
+.outra-data input { flex: none; min-height: 48px; padding: 6px 12px; border: 2px solid var(--azul-profundo); border-radius: 12px; background: var(--branco); color: inherit; font: inherit; }
+.semana-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.semana-topo strong { font: 600 1.25rem/1.2 var(--titulo); }
+.semana-topo button { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--azul-claro); color: var(--azul-profundo); }
+.semana-topo button:disabled { opacity: .35; cursor: default; }
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(2px, 1.2vw, 5px); }
+.semana button { display: flex; flex-direction: column; align-items: stretch; padding: 8px 4px 7px; border: 0; border-radius: 16px; background: none; text-align: center; line-height: 1.2; }
+.semana [aria-pressed="true"] { background: var(--azul-profundo); color: #fff; }
+.s-nome { font-size: .8125rem; }
+.semana b { font: 600 1.375rem/1.2 var(--titulo); }
+.s-praia { position: relative; height: 92px; margin: 5px 0 6px; border-radius: 12px; background: #EBD9B4; overflow: hidden; }
+.s-agua { position: absolute; left: 0; right: 0; bottom: 0; background: var(--azul); }
+.s-agua svg { position: absolute; bottom: calc(100% - 1px); width: 100%; height: 7px; fill: var(--azul); }
+.s-bom { position: absolute; top: 7px; left: 0; right: 0; display: grid; place-items: center; color: var(--cafe); }
+.s-hora { margin: 0 -4px; font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; font-size: .9375rem; }
+.chave { display: inline-flex; align-items: center; gap: 5px; }
+.chave .ico { width: 18px; height: 18px; }
+#mare-dia > h2 { margin: 28px 0 10px; }
+#mare-dia > .mare-data { font-size: 1.625rem; }
+.mare-data::first-letter { text-transform: uppercase; }
+.regua { position: relative; border-radius: 24px; background: var(--areia); overflow: hidden; }
+.leitura { display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 14px 18px 0; font-size: 1.0625rem; min-height: 52px; max-width: none; }
+.leitura b { font: 600 2rem/1.1 var(--titulo); color: var(--azul-profundo); font-variant-numeric: tabular-nums; }
+.grafico { width: 100%; height: auto; }
+.g-noite { fill: var(--areia-linha); opacity: .7; }
+.g-area { fill: var(--agua); }
+.g-linha { fill: none; stroke: var(--azul); stroke-width: 4; }
+.g-baixa circle { fill: var(--azul-profundo); }
+.g-baixa text { font: 600 28px var(--titulo); fill: var(--azul-profundo); text-anchor: middle; }
+.g-eixo text { font: 500 22px var(--texto); fill: var(--cafe); text-anchor: middle; }
+#g-cursor line { stroke: var(--cafe); stroke-width: 2; }
+#g-cursor circle { fill: var(--borboleta); stroke: var(--cafe); stroke-width: 3; }
+.regua input { position: absolute; left: -14px; bottom: 0; width: calc(100% + 28px); height: calc(100% - 52px); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.regua:focus-within { outline: 3px solid var(--azul); outline-offset: 3px; }
+.fonte { margin: 8px 0 0; font-size: .8125rem; line-height: 1.4; }
+.dica { margin: 8px 0 0; }
+.todas { margin-top: 16px; border-top: 1px solid var(--areia-linha); border-bottom: 1px solid var(--areia-linha); }
+.todas summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; font-weight: 600; list-style: none; }
+.todas summary .ico { transform: rotate(90deg); color: var(--azul-profundo); }
+.todas[open] summary .ico { transform: rotate(-90deg); }
+.vereditos { display: grid; gap: 12px; margin-top: 16px; }
+.vereditos li { padding: 16px 18px; border-radius: 18px; background: var(--areia); }
+.vereditos .n-otima, .vereditos .n-boa { background: var(--azul-claro); }
+.vereditos h3 { margin: 0; font: 600 1rem/1.3 var(--texto); }
+.vereditos p { margin: 4px 0 0; }
+.veredito { display: flex; align-items: center; gap: 8px; font: 600 1.5rem/1.2 var(--titulo); color: var(--azul-profundo); }
+.n-fraca .veredito, .n-nao .veredito { color: var(--cafe); }
+.tabela-mare { width: 100%; border-collapse: collapse; }
+.tabela-mare th, .tabela-mare td { padding: 12px 0; border-bottom: 1px solid var(--areia-linha); text-align: left; font-weight: 400; }
+.tabela-mare td { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela-mare .baixa > * { font-weight: 700; color: var(--azul-profundo); }
+.melhores { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.melhores [aria-pressed="true"] { background: var(--azul-profundo) !important; color: #fff; }
+.melhores button { display: flex; flex-direction: column; align-items: center; min-height: 64px; justify-content: center; border: 1px solid var(--areia-linha); border-radius: 14px; background: var(--branco); }
+.contatos { display: grid; gap: 20px; }
+.contatos li + li { padding-top: 20px; border-top: 1px solid var(--areia-linha); }
+.contatos p { margin-bottom: 12px; }
+
+/* ---------- Delivery e TV ---------- */
+.ifood { padding: 20px; border-radius: 24px; background: var(--borboleta); }
+.ifood h2, .entrega h2 { margin: 0 0 6px; }
+.ifood h2 { font-size: 1.625rem; }
+.entrega { margin: 14px 0 0; padding: 20px; border-radius: 24px; background: var(--areia); }
+.pedidos { border-top: 1px solid var(--areia-linha); }
+.pedidos li { padding: 16px 0; border-bottom: 1px solid var(--areia-linha); }
+.pedidos p { margin: 0 0 10px; }
+.pedidos p strong { display: block; font: 600 1.375rem/1.2 var(--titulo); }
+.pedidos p span { margin-right: 14px; }
+.numerada { padding-left: 1.3em; margin: 0 0 12px; }
+.blocos .numerada ~ p { margin-top: 10px; }
+.tv-entrada { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--azul-claro); }
+
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
   :root { --margem: 32px; }
   .atalhos { grid-template-columns: repeat(4, 1fr); }
-  .painel-horas, .painel-wifi, .painel-foto, .painel-ajuda { grid-column: span 2; }
+  .painel-horas, .painel-wifi, .painel-foto, .painel-ajuda, .painel-mare { grid-column: span 2; }
+  .vereditos, .contatos { grid-template-columns: 1fr 1fr; }
+  .contatos li + li { padding-top: 0; border-top: 0; }
   .painel-foto { display: flex; flex-direction: column; grid-row: span 2; }
   .painel-foto .foto { flex: 1; height: 0; min-height: 168px; }
   .lugar { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
   .lugar.sem-foto { display: block; }
   .lugar > .foto { height: 260px; margin: 0; }
-  .lugares.pares { grid-template-columns: 1fr 1fr; }
+  .lugares.pares, .pedidos { grid-template-columns: 1fr 1fr; }
+  .pedidos { display: grid; column-gap: 32px; }
   .quartos, .redes { grid-template-columns: 1fr 1fr; }
   .figura .foto { height: 320px; }
   .botao.grande { width: auto; }
@@ -259,6 +342,10 @@ blockquote { padding-left: 18px; border-left: 3px solid var(--borboleta); font-s
   .praias { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   .praias > .foto { height: 100%; min-height: 360px; margin: 0; }
   .flutuante { right: 28px; bottom: 28px; }
+  .tela-mare .semana { gap: 12px; }
+  .s-praia { height: 120px; }
+  .g-baixa text { font-size: 20px; }
+  .g-eixo text { font-size: 15px; }
 }
 @media (hover: hover) {
   .atalho:hover { border-color: var(--azul); }

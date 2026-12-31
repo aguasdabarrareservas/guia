@@ -58,6 +58,7 @@
       location.hash = "#/inicio";
     }));
     if (rota === "checkout") App.checklistLigar(raiz);
+    if (rota === "mare") App.mareLigar(raiz);
     const instalar = raiz.querySelector("#instalar");
     if (instalar) {
       instalar.hidden = !convite;

@@ -52,7 +52,7 @@ window.CONTEUDO.pt = {
       casa: "Guia da casa",
       explorar: "Explore Maragogi",
       explorarSub: "Praias, passeios e transporte",
-      comer: "Onde comer",
+      comer: "Onde comer e delivery",
       perto: "Perto de você",
       ajuda: "Preciso de ajuda",
       ajudaSub: "Anfitriões e emergências",
@@ -188,7 +188,11 @@ window.CONTEUDO.pt = {
     titulo: "Coisas para saber",
     itens: [
       { icone: "tomada", nome: "Tomadas 220V", texto: "Todas as tomadas do quarto são 220 volts. Verifique a voltagem dos seus aparelhos antes de conectá-los." },
-      { icone: "tv", nome: "A TV possui dois controles", lista: ["Controle maior: liga a TV e seleciona o canal aberto.", "Controle menor: usado para navegar e trocar os canais."] },
+      { icone: "tv", nome: "Como usar a TV", tv: true, passos: [
+        "Ligue a TV com o controle preto maior.",
+        "Com o mesmo controle, selecione a entrada da TV.",
+        "Escolha o canal com o controle preto menor."
+      ], entrada: "No quarto {quarto}, a entrada é {entrada}.", entradaSem: "Entrada de cada quarto", extra: "Para streaming, use só o controle maior. O controle branco é do ar-condicionado." },
       { icone: "agua", nome: "Água", texto: "A água da torneira aqui é potável. No entanto, também disponibilizamos água engarrafada no frigobar para seu conforto na chegada." },
       { icone: "vassoura", nome: "Vassoura, rodo e pá", texto: "Na área da lavanderia, você encontrará vassoura, rodo e pá disponíveis para uso, caso precise durante a estadia." }
     ]
@@ -254,14 +258,23 @@ window.CONTEUDO.pt = {
     ],
     mareTitulo: "Consulte a maré antes de sair",
     mareTexto: "Piscinas naturais e Caminho de Moisés dependem da maré baixa.",
-    mareBotao: "Ver a tábua de marés",
-    mareNota: "Página externa, em inglês. “Low tide” é a maré baixa.",
+    mareBotao: "Ver a maré do dia",
     mareSelo: "Depende da maré baixa",
     passeios: [
       { id: "piscinas", nome: "Piscinas naturais", texto: "Um dos passeios mais procurados da região. As piscinas naturais se formam durante a maré baixa, revelando águas cristalinas e peixinhos. O passeio é realizado de lancha ou catamarã e depende da tábua de marés." },
       { id: "moises", nome: "Caminho de Moisés", texto: "Quando a maré está bem baixa, é possível caminhar pelo mar em um trajeto natural de areia, conhecido como Caminho de Moisés. Uma experiência diferente e muito procurada para fotos e contato com a natureza." },
-      { id: "mirante", nome: "Mirante Alto do Cruzeiro", texto: "O mirante oferece uma vista privilegiada da cidade e do mar, sendo um ótimo local para apreciar a paisagem, especialmente ao pôr do sol. Fica no alto do Cruzeiro e o acesso é pago." }
+      { id: "mirante", nome: "Mirante Alto do Cruzeiro", texto: "O mirante oferece uma vista privilegiada da cidade e do mar, sendo um ótimo local para apreciar a paisagem, especialmente ao pôr do sol. Fica no alto do Cruzeiro e o acesso é pago." },
+      { id: "buggy", nome: "Passeio de buggy", texto: "Explore as belas praias e conheça a região de forma divertida, em um passeio de buggy pela orla." }
     ],
+    contatosTitulo: "Contatos para passeios",
+    contatosTexto: "Agende com antecedência, principalmente na alta temporada. São prestadores independentes: combine valores, horários e forma de pagamento direto com eles.",
+    contatosPasseios: [
+      { id: "flavio", texto: "Compra de passeios", msg: "passeios" },
+      { id: "rerysson", texto: "Passeio de buggy", msg: "passeio de buggy" },
+      { id: "izaquiel", texto: "Passeio de lancha e filmagens com drone", msg: "passeio de lancha" },
+      { id: "fabio", texto: "Passeio de lancha", msg: "passeio de lancha" }
+    ],
+    contatosMsg: "Olá! Estou hospedado(a) na Águas da Barra e gostaria de informações sobre {passeio}.",
     transporteTitulo: "Como se locomover",
     transporte: [
       { icone: "van", nome: "Vans (transporte coletivo)", texto: "As vans são o meio de transporte mais comum por aqui. Funcionam, em média, das 5h às 18h, fazendo ligação com cidades próximas e praias. É uma opção prática e econômica para o dia a dia." },
@@ -269,6 +282,53 @@ window.CONTEUDO.pt = {
       { icone: "taxi", nome: "Táxi", texto: "Indicamos o serviço de táxi principalmente para passeios turísticos, como Praia dos Carneiros e Porto de Galinhas, oferecendo mais conforto e praticidade para esse tipo de deslocamento." },
       { icone: "uber", nome: "Uber", texto: "O Uber está disponível na região, porém com menor oferta de veículos, podendo variar conforme o horário." }
     ]
+  },
+
+  // ---------- Maré ----------
+  mare: {
+    titulo: "Maré",
+    escolher: "Escolha o dia",
+    outraData: "Escolha a data da sua visita",
+    hoje: "Hoje",
+    baixa: "Maré baixa", alta: "Maré alta",
+    resumoHome: "Maré baixa {dia}",
+    resumoHoje: "hoje", resumoAmanha: "amanhã",
+    semanaAnterior: "Semana anterior", proximaSemana: "Próxima semana", ate: "a",
+    legendaAreia: "Quanto mais areia, mais baixa a maré.",
+    legendaSinais: "Os sinais valem para as piscinas naturais:",
+    arraste: "Arraste pelo gráfico para ver a maré em cada hora. As faixas escuras são a noite.",
+    subindo: "subindo", descendo: "descendo",
+    grafico: "Gráfico da altura da maré ao longo do dia",
+    piscinas: "Piscinas naturais",
+    moises: "Caminho de Moisés",
+    niveis: {
+      piscinas: {
+        otima: ["Ótimo dia", "Maré bem baixa, às {hora}."],
+        boa: ["Bom dia", "Maré baixa às {hora}."],
+        fraca: ["Dia fraco", "Maré baixa às {hora}, mas não tanto. Confirme com quem faz o passeio."],
+        nao: ["Não indicado", "A maré não baixa o suficiente no horário dos passeios."]
+      },
+      moises: {
+        otima: ["Bom dia", "Costuma aparecer. Chegue por volta das {chegar}, uma hora antes da maré mais baixa ({hora})."],
+        fraca: ["Pode ter água no caminho", "A maré mais baixa é às {hora}. Pergunte na praia antes de entrar."],
+        nao: ["Não indicado", "A maré não baixa o suficiente durante o dia."]
+      }
+    },
+    melhores: "Próximos melhores dias",
+    melhoresTexto: "Dias com a maré mais baixa no horário dos passeios.",
+    todas: "Todas as marés do dia",
+    segurancaTitulo: "Antes de entrar no mar",
+    seguranca: [
+      "Volte antes de a maré subir. Combine um horário e acompanhe o relógio.",
+      "Vá acompanhado e fique perto de outras pessoas.",
+      "Use sapatilha: o caminho tem cascalho e conchas.",
+      "Siga a orientação de guias e guarda-vidas. Em emergência, ligue 193."
+    ],
+    fonte: "Previsão da Marinha do Brasil para o Porto de Maceió, a referência oficial mais próxima. Em Maragogi, os horários podem variar, e vento e chuva mudam a maré. As indicações de “bom dia” são uma orientação, não uma garantia.",
+    fonteCurta: "Fonte: Marinha do Brasil, Centro de Hidrografia (CHM). Tábua de marés {ano}, Porto de Maceió.",
+    oficial: "Ver a tábua oficial",
+    comeca: "A tábua deste guia começa em {data}.",
+    acabou: "A tábua deste guia ainda não tem esta data. Consulte a tábua oficial."
   },
 
   // ---------- Perto de você ----------
@@ -285,8 +345,29 @@ window.CONTEUDO.pt = {
   // ---------- Onde comer e beber ----------
   comer: {
     titulo: "Onde comer e beber",
-    abas: { comer: "Comer", beber: "Beber" },
+    abas: { comer: "Comer", beber: "Beber", delivery: "Delivery" },
+    favorito: "Favorito dos anfitriões",
     beberIntro: "Maragogi oferece ótimas opções para quem quer relaxar com um drink, curtir a noite ou fazer uma pausa para um bom café. Nesta lista, reunimos alguns lugares com ambientes agradáveis, ideais para diferentes momentos do dia.",
+    ifoodTitulo: "Aqui tem iFood!",
+    ifoodTexto: "O aplicativo funciona na região. Os restaurantes disponíveis mudam conforme o dia e o horário.",
+    ifoodBotao: "Abrir o iFood",
+    enderecoTitulo: "Endereço para a entrega",
+    enderecoReferencia: "Referência: rua do Depósito de Bebidas Siqueira",
+    enderecoQuarto: "quarto {quarto}",
+    deliveryMsg: "Olá! Estou hospedado(a) na Águas da Barra, em Barra Grande, e gostaria de fazer um pedido.",
+    deliveryTitulo: "Peça direto pelo WhatsApp",
+    deliveryTexto: "Confirme o horário, a área e a taxa de entrega com cada um.",
+    delivery: [
+      { id: "novaOpcao", tipo: "Pizza" },
+      { id: "johnnySmash", tipo: "Hambúrguer" },
+      { id: "barao", tipo: "Hambúrguer" },
+      { id: "beerHouse", tipo: "" },
+      { id: "thiago", tipo: "Sushi" },
+      { id: "oliver", tipo: "Sushi" },
+      { id: "bigDog", tipo: "" },
+      { id: "amaral", tipo: "Mercadinho" },
+      { id: "farmacia", tipo: "Farmácia" }
+    ],
     comer: [
       { id: "manoa", nome: "Manoa Beach Club", texto: "Receptivo à beira-mar, com boa estrutura, ambiente descontraído e opções de comidas e bebidas para aproveitar o dia com conforto.", horario: "" },
       { id: "casaDaPraia", nome: "Casa da Praia Lounge", texto: "Receptivo com clima acolhedor, cardápio variado e vista para o mar, ideal para refeições tranquilas à beira da praia.", horario: "" },
@@ -339,6 +420,8 @@ window.CONTEUDO.pt = {
       { p: "Como funciona o descarte do lixo?", r: "O lixo deve ser colocado no cesto branco do lado de fora, ao lado do portão da garagem." },
       { p: "Há estacionamento disponível?", r: "Sim, disponibilizamos estacionamento no local, em área murada." },
       { p: "Como funciona o self check-in?", r: "O acesso é feito por self check-in, com chave disponível em cofre ao lado do portão pequeno. A senha é enviada antes da chegada.", link: ["checkin", "Ver o passo a passo"] },
+      { p: "Tem delivery por aqui?", r: "Sim. O iFood funciona na região, e há restaurantes que entregam direto.", link: ["delivery", "Ver as opções de delivery"] },
+      { p: "Como ligo a TV?", r: "São dois controles pretos: o maior liga a TV e escolhe a entrada, e o menor troca os canais.", link: ["saber", "Ver o passo a passo"] },
       { p: "Qual a voltagem das tomadas?", r: "Todas as tomadas são 220V." }
     ],
     outra: "Não achou sua resposta?"

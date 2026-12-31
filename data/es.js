@@ -50,7 +50,7 @@ window.CONTEUDO.es = {
       casa: "Guía de la casa",
       explorar: "Explora Maragogi",
       explorarSub: "Playas, paseos y transporte",
-      comer: "Dónde comer",
+      comer: "Dónde comer y delivery",
       perto: "Cerca de ti",
       ajuda: "Necesito ayuda",
       ajudaSub: "Anfitriones y emergencias",
@@ -186,7 +186,11 @@ window.CONTEUDO.es = {
     titulo: "Bueno de saber",
     itens: [
       { icone: "tomada", nome: "Enchufes de 220 V", texto: "Todos los enchufes de la habitación son de 220 V. Verifica el voltaje de tus aparatos antes de conectarlos." },
-      { icone: "tv", nome: "La TV tiene dos controles remotos", lista: ["Control grande: enciende la TV y selecciona los canales abiertos.", "Control pequeño: sirve para navegar y cambiar de canal."] },
+      { icone: "tv", nome: "Cómo usar la TV", tv: true, passos: [
+        "Enciende la TV con el control negro grande.",
+        "Con el mismo control, selecciona la entrada de la TV.",
+        "Elige el canal con el control negro pequeño."
+      ], entrada: "En la habitación {quarto}, la entrada es {entrada}.", entradaSem: "Entrada de cada habitación", extra: "Para streaming, usa solo el control grande. El control blanco es del aire acondicionado." },
       { icone: "agua", nome: "Agua", texto: "El agua de la canilla es potable. Igualmente, para tu comodidad al llegar, dejamos agua embotellada en el frigobar." },
       { icone: "vassoura", nome: "Escoba, secador de piso y pala", texto: "En el lavadero encontrarás escoba, secador de piso y pala, por si los necesitas durante tu estancia." }
     ]
@@ -252,14 +256,23 @@ window.CONTEUDO.es = {
     ],
     mareTitulo: "Consulta la marea antes de salir",
     mareTexto: "Las piscinas naturales y el Caminho de Moisés dependen de la marea baja.",
-    mareBotao: "Ver la tabla de mareas",
-    mareNota: "Página externa, en inglés. “Low tide” es la marea baja.",
+    mareBotao: "Ver la marea del día",
     mareSelo: "Depende de la marea baja",
     passeios: [
       { id: "piscinas", nome: "Piscinas naturales", texto: "Uno de los paseos más buscados de la región. Las piscinas naturales se forman con la marea baja y dejan ver aguas cristalinas y peces de colores. El paseo se hace en lancha o catamarán y depende de la tabla de mareas." },
       { id: "moises", nome: "Caminho de Moisés", texto: "Con la marea bien baja, se puede caminar mar adentro por un camino natural de arena, conocido como Caminho de Moisés. Una experiencia distinta y muy buscada para fotos y contacto con la naturaleza." },
-      { id: "mirante", nome: "Mirante Alto do Cruzeiro", texto: "El mirador ofrece una vista privilegiada de la ciudad y del mar, ideal para disfrutar del paisaje, sobre todo al atardecer. Está en lo alto del Cruzeiro y la entrada es paga." }
+      { id: "mirante", nome: "Mirante Alto do Cruzeiro", texto: "El mirador ofrece una vista privilegiada de la ciudad y del mar, ideal para disfrutar del paisaje, sobre todo al atardecer. Está en lo alto del Cruzeiro y la entrada es paga." },
+      { id: "buggy", nome: "Paseo en buggy", texto: "Recorre las hermosas playas y conoce la región de forma divertida, en un paseo en buggy por la costa." }
     ],
+    contatosTitulo: "Contactos para paseos",
+    contatosTexto: "Reserva con anticipación, sobre todo en temporada alta. Son prestadores independientes: acuerda precios, horarios y forma de pago directamente con ellos.",
+    contatosPasseios: [
+      { id: "flavio", texto: "Compra de paseos", msg: "paseos" },
+      { id: "rerysson", texto: "Paseo en buggy", msg: "el paseo en buggy" },
+      { id: "izaquiel", texto: "Paseo en lancha y filmaciones con dron", msg: "el paseo en lancha" },
+      { id: "fabio", texto: "Paseo en lancha", msg: "el paseo en lancha" }
+    ],
+    contatosMsg: "¡Hola! Estoy alojado(a) en Águas da Barra y me gustaría recibir información sobre {passeio}.",
     transporteTitulo: "Cómo desplazarse",
     transporte: [
       { icone: "van", nome: "Vans (transporte colectivo)", texto: "Las vans (combis) son el transporte más común en la zona. Funcionan, en promedio, de 5:00 a 18:00 y conectan con ciudades y playas cercanas. Es una opción práctica y económica para el día a día." },
@@ -267,6 +280,53 @@ window.CONTEUDO.es = {
       { icone: "taxi", nome: "Taxi", texto: "Recomendamos el taxi sobre todo para paseos turísticos, como Praia dos Carneiros y Porto de Galinhas, por su mayor comodidad y practicidad." },
       { icone: "uber", nome: "Uber", texto: "Uber funciona en la zona, pero con pocos autos disponibles; la oferta puede variar según el horario." }
     ]
+  },
+
+  // ---------- Maré ----------
+  mare: {
+    titulo: "Marea",
+    escolher: "Elige el día",
+    outraData: "Elige la fecha de tu visita",
+    hoje: "Hoy",
+    baixa: "Marea baja", alta: "Marea alta",
+    resumoHome: "Marea baja {dia}",
+    resumoHoje: "hoy", resumoAmanha: "mañana",
+    semanaAnterior: "Semana anterior", proximaSemana: "Próxima semana", ate: "al",
+    legendaAreia: "Cuanta más arena, más baja la marea.",
+    legendaSinais: "Las señales son para las piscinas naturales:",
+    arraste: "Desliza por el gráfico para ver la marea en cada hora. Las franjas oscuras son la noche.",
+    subindo: "subiendo", descendo: "bajando",
+    grafico: "Gráfico de la altura de la marea a lo largo del día",
+    piscinas: "Piscinas naturales",
+    moises: "Caminho de Moisés",
+    niveis: {
+      piscinas: {
+        otima: ["Excelente día", "Marea muy baja, a las {hora}."],
+        boa: ["Buen día", "Marea baja a las {hora}."],
+        fraca: ["Día regular", "Marea baja a las {hora}, pero no tanto. Confirma con quien hace el paseo."],
+        nao: ["No recomendado", "La marea no baja lo suficiente en el horario de los paseos."]
+      },
+      moises: {
+        otima: ["Buen día", "Suele aparecer. Llega cerca de las {chegar}, una hora antes de la marea más baja ({hora})."],
+        fraca: ["Puede haber agua en el camino", "La marea más baja es a las {hora}. Pregunta en la playa antes de entrar."],
+        nao: ["No recomendado", "La marea no baja lo suficiente durante el día."]
+      }
+    },
+    melhores: "Próximos mejores días",
+    melhoresTexto: "Días con la marea más baja en el horario de los paseos.",
+    todas: "Todas las mareas del día",
+    segurancaTitulo: "Antes de entrar al mar",
+    seguranca: [
+      "Vuelve antes de que suba la marea. Fija un horario y controla el reloj.",
+      "Ve acompañado y quédate cerca de otras personas.",
+      "Usa calzado acuático: el camino tiene grava y conchas.",
+      "Sigue las indicaciones de guías y guardavidas. En una emergencia, llama al 193."
+    ],
+    fonte: "Pronóstico de la Marina de Brasil para el Puerto de Maceió, la referencia oficial más cercana. En Maragogi los horarios pueden variar, y el viento y la lluvia cambian la marea. Las indicaciones de “buen día” son una orientación, no una garantía.",
+    fonteCurta: "Fuente: Marina de Brasil, Centro de Hidrografía (CHM). Tabla de mareas {ano}, Puerto de Maceió.",
+    oficial: "Ver la tabla oficial",
+    comeca: "La tabla de esta guía comienza el {data}.",
+    acabou: "La tabla de esta guía todavía no tiene esta fecha. Consulta la tabla oficial."
   },
 
   // ---------- Perto de você ----------
@@ -283,8 +343,29 @@ window.CONTEUDO.es = {
   // ---------- Onde comer e beber ----------
   comer: {
     titulo: "Dónde comer y beber",
-    abas: { comer: "Comer", beber: "Beber" },
+    abas: { comer: "Comer", beber: "Beber", delivery: "Delivery" },
+    favorito: "Favorito de los anfitriones",
     beberIntro: "Maragogi tiene muy buenas opciones para relajarse con un trago, disfrutar de la noche o hacer una pausa con un buen café. En esta lista reunimos algunos lugares con ambientes agradables, ideales para distintos momentos del día.",
+    ifoodTitulo: "¡Aquí hay iFood!",
+    ifoodTexto: "Es una app de delivery muy usada en Brasil y funciona en la zona. Los restaurantes disponibles cambian según el día y el horario.",
+    ifoodBotao: "Abrir iFood",
+    enderecoTitulo: "Dirección para la entrega",
+    enderecoReferencia: "Referência: rua do Depósito de Bebidas Siqueira",
+    enderecoQuarto: "quarto {quarto}",
+    deliveryMsg: "¡Hola! Estoy alojado(a) en Águas da Barra, en Barra Grande, y me gustaría hacer un pedido.",
+    deliveryTitulo: "Pide directo por WhatsApp",
+    deliveryTexto: "Confirma el horario, la zona y el costo de entrega con cada uno.",
+    delivery: [
+      { id: "novaOpcao", tipo: "Pizza" },
+      { id: "johnnySmash", tipo: "Hamburguesas" },
+      { id: "barao", tipo: "Hamburguesas" },
+      { id: "beerHouse", tipo: "" },
+      { id: "thiago", tipo: "Sushi" },
+      { id: "oliver", tipo: "Sushi" },
+      { id: "bigDog", tipo: "" },
+      { id: "amaral", tipo: "Minimercado" },
+      { id: "farmacia", tipo: "Farmacia" }
+    ],
     comer: [
       { id: "manoa", nome: "Manoa Beach Club", texto: "Parador frente al mar, con buena estructura, ambiente relajado y opciones de comida y bebida para disfrutar el día con comodidad.", horario: "" },
       { id: "casaDaPraia", nome: "Casa da Praia Lounge", texto: "Parador con ambiente acogedor, menú variado y vista al mar, ideal para comidas tranquilas junto a la playa.", horario: "" },
@@ -337,6 +418,8 @@ window.CONTEUDO.es = {
       { p: "¿Dónde dejo la basura?", r: "En el cesto blanco que está afuera, junto al portón del garaje." },
       { p: "¿Hay estacionamiento?", r: "Sí, tenemos estacionamiento en el lugar, en un área cerrada con muro." },
       { p: "¿Cómo funciona el self check-in?", r: "La llave está en una caja de seguridad junto al portón pequeño. Te enviamos la clave antes de tu llegada.", link: ["checkin", "Ver el paso a paso"] },
+      { p: "¿Hay delivery en la zona?", r: "Sí. iFood funciona en la zona y hay restaurantes que entregan directo.", link: ["delivery", "Ver las opciones de delivery"] },
+      { p: "¿Cómo enciendo la TV?", r: "Hay dos controles negros: el grande enciende la TV y elige la entrada, y el pequeño cambia los canales.", link: ["saber", "Ver el paso a paso"] },
       { p: "¿Qué voltaje tienen los enchufes?", r: "Todos los enchufes son de 220 V." }
     ],
     outra: "¿No encontraste tu respuesta?"

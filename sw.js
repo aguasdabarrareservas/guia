@@ -2,11 +2,11 @@
    Com internet: busca sempre a versão mais nova, então suas edições aparecem logo.
    Sem internet (ou rede muito lenta): usa a cópia guardada na primeira visita.
    Só é preciso editar este arquivo se você criar um arquivo novo em css, js ou data. */
-const CACHE = "aguas-da-barra-2";
+const CACHE = "aguas-da-barra-4";
 const ESSENCIAIS = [
   "./", "manifest.json", "css/styles.css",
-  "data/config.js", "data/pt.js", "data/es.js",
-  "js/icons.js", "js/language.js", "js/checklist.js", "js/views.js", "js/navigation.js", "js/app.js",
+  "data/config.js", "data/mares.js", "data/pt.js", "data/es.js",
+  "js/icons.js", "js/language.js", "js/checklist.js", "js/tides.js", "js/views.js", "js/navigation.js", "js/app.js",
   "assets/logo.svg", "assets/logo-branca.svg",
   "assets/fonts/dm-sans.woff", "assets/fonts/dm-sans-italico.woff", "assets/fonts/roboto-condensed.woff",
   "assets/icons/favicon.svg", "assets/icons/icon-192.png",

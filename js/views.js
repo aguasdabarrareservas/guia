@@ -36,7 +36,7 @@
   const abas = (lista, atual) => `<div class="abas" role="navigation">${lista.map(([rota, nome]) =>
     `<a href="#/${rota}" ${rota === atual ? 'aria-current="page"' : ""}>${nome}</a>`).join("")}</div>`;
   const linha = (rota, icone, titulo, sub) => `<li><a class="linha" href="#/${rota}"><span class="bolha">${ico(icone)}</span><span class="linha-texto"><strong>${titulo}</strong>${sub ? `<small>${sub}</small>` : ""}</span>${ico("seta")}</a></li>`;
-  const blocos = (itens) => `<ul class="blocos">${itens.map((i) => `
+  const blocos = (itens) => `<ul class="blocos">${itens.map((i) => i.tv ? tv(i) : `
     <li><span class="bolha">${ico(i.icone)}</span><div>${i.nome ? `<h2>${i.nome}</h2>` : ""}${i.texto ? `<p>${i.texto}</p>` : ""}${i.lista ? `<ul class="pontos">${i.lista.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}</div></li>`).join("")}</ul>`;
   const botaoWhats = (assunto, texto, classe) => `<a class="botao ${classe || ""}" href="${attr(App.whatsapp(assunto))}" ${fora}>${ico("whatsapp")}${texto}</a>`;
   const linhaFora = (url, icone, titulo, sub) => `<li><a class="linha" href="${attr(url)}" ${fora}><span class="bolha">${ico(icone)}</span><span class="linha-texto"><strong>${titulo}</strong>${sub ? `<small>${sub}</small>` : ""}</span>${ico("externo")}</a></li>`;
@@ -75,6 +75,7 @@
         </a>
         <a class="painel-wifi" href="#/wifi">${ico("wifi")}<span><h2>${a.wifi}</h2><small>${a.wifiSub}</small></span></a>
         <a class="painel-foto" href="#/explorar">${foto(C.fotos.explorar, "")}<span><h2>${a.explorar}</h2><small>${a.explorarSub}</small></span></a>
+        ${App.mareResumo()}
         ${atalho("comer", "comer", a.comer)}
         ${atalho("perto", "perto", a.perto)}
         <a class="painel-ajuda" href="#/ajuda">${ico("ajuda")}<span><h2>${a.ajuda}</h2><small>${a.ajudaSub}</small></span></a>
@@ -144,6 +145,13 @@
     const t = T().regras;
     return topo(t.titulo) + `<p class="intro">${t.intro}</p>${blocos(t.itens)}<p>${t.fecho}</p><p class="fecho">${t.superhost}</p>`;
   }
+  function tv(i) {
+    const e = C.tvEntrada || {}, q = App.quarto;
+    const lista = C.quartos.filter((x) => e[x]);
+    const entrada = q ? (e[q] ? `<p class="tv-entrada">${ico("tv")}<strong>${App.preencher(i.entrada, { quarto: q, entrada: e[q] })}</strong></p>` : "")
+      : lista.length ? `<p><strong>${i.entradaSem}</strong></p><ul class="pontos">${lista.map((x) => `<li>${x}: ${e[x]}</li>`).join("")}</ul>` : "";
+    return `<li><span class="bolha">${ico("tv")}</span><div><h2>${i.nome}</h2><ol class="numerada">${i.passos.map((x) => `<li>${x}</li>`).join("")}</ol>${entrada}<p>${i.extra}</p></div></li>`;
+  }
   const saber = () => topo(T().saber.titulo) + blocos(T().saber.itens);
   function quartos() {
     const t = T().quartos;
@@ -178,11 +186,11 @@
   const abasExplorar = (atual) => { const a = T().explorar.abas; return abas([["explorar", a.lugares], ["passeios", a.passeios], ["transporte", a.transporte]], atual); };
   const avisoMare = () => { const t = T().explorar; return `
     <section class="mare-aviso">${elemento("estrela.png")}<div><h2>${t.mareTitulo}</h2><p>${t.mareTexto}</p>
-      ${C.tabuaDeMares ? `<a class="botao" href="${attr(C.tabuaDeMares)}" ${fora}>${ico("mare")}${t.mareBotao}</a><small>${t.mareNota}</small>` : ""}</div></section>`; };
+      <a class="botao" href="#/mare">${ico("mare")}${t.mareBotao}</a></div></section>`; };
   const lugar = (l) => { const c = C.locais[l.id] || {}; return `
     <article class="lugar ${c.foto ? "" : "sem-foto"}">${foto(c.foto, "")}<div>
       <h2>${l.nome}</h2>${c.mare ? `<span class="selo">${ico("mare")}${T().explorar.mareSelo}</span>` : ""}<p>${l.texto}</p>
-      ${l.id === "piscinas" ? "" : botaoMapa(l.id, l.nome)}</div></article>`; };
+      ${c.semMapa ? "" : botaoMapa(l.id, l.nome)}</div></article>`; };
   function explorar() {
     const t = T().explorar;
     return topo(t.titulo, "coqueiro.png") + abasExplorar("explorar") + `
@@ -191,7 +199,16 @@
       <section class="praias">${foto(C.fotos.explorar, "")}<div><h2>${t.praiasTitulo}</h2><p>${t.praiasTexto}</p>
         <ul class="linhas">${t.praias.map((p) => linhaFora(mapa(p.id, p.nome), "perto", p.nome)).join("")}</ul></div></section>`;
   }
-  const passeios = () => topo(T().explorar.titulo, "jangada.png") + abasExplorar("passeios") + avisoMare() + `<div class="lugares">${T().explorar.passeios.map(lugar).join("")}</div>`;
+  function contatosPasseios() {
+    const t = T().explorar;
+    return `<section class="faixa" id="contatos-passeios"><h2>${t.contatosTitulo}</h2><p>${t.contatosTexto}</p>
+      <ul class="contatos">${t.contatosPasseios.map((p) => { const c = (C.contatosPasseios || {})[p.id]; if (!c || !c.whatsapp) return "";
+        const url = `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(App.preencher(t.contatosMsg, { passeio: p.msg }))}`;
+        return `<li><p><strong>${c.nome}</strong><br>${p.texto}<br>${c.exibido}</p><div class="botoes">
+          <a class="botao" href="${attr(url)}" ${fora} aria-label="${attr("WhatsApp: " + c.nome)}">${ico("whatsapp")}WhatsApp</a>
+          ${c.instagram ? `<a class="botao contorno" href="${attr(c.instagram)}" ${fora} aria-label="${attr("Instagram: " + c.nome)}">${ico("instagram")}Instagram</a>` : ""}</div></li>`; }).join("")}</ul></section>`;
+  }
+  const passeios = () => topo(T().explorar.titulo, "jangada.png") + abasExplorar("passeios") + avisoMare() + `<div class="lugares">${T().explorar.passeios.map(lugar).join("")}</div>` + contatosPasseios();
   const transporte = () => topo(T().explorar.titulo, "coqueiro.png") + abasExplorar("transporte") + `<h2 class="titulo-lista">${T().explorar.transporteTitulo}</h2>` + blocos(T().explorar.transporte);
 
   // ---------- Perto, comer e beber ----------
@@ -202,9 +219,11 @@
         <p class="tipo">${l.tipo}</p><h2>${l.nome}</h2><p class="distancia">${ico("relogio")}${App.preencher(T().ui.aPe, { min: l.minutos })}</p>
         <p>${l.texto}</p>${botaoMapa(l.id, l.nome)}</div></article>`; }).join("")}</div>`;
   }
+  const favorito = (id) => (C.favoritos || []).includes(id);
+  const favoritosPrimeiro = (lista) => [...lista].sort((a, b) => favorito(b.id) - favorito(a.id));
   const estabelecimento = (l) => { const c = C.locais[l.id] || {}, u = T().ui; return `
     <article class="lugar lado">${foto(c.foto, l.nome) || `<span class="foto vazia">${ico("comer")}</span>`}<div>
-      <h2>${l.nome}</h2><p>${l.texto}</p>
+      <h2>${l.nome}</h2>${favorito(l.id) ? `<span class="selo">${ico("anfitrioes")}${T().comer.favorito}</span>` : ""}<p>${l.texto}</p>
       <dl class="fatos">
         ${c.endereco ? `<dt>${u.endereco}</dt><dd>${c.endereco}</dd>` : ""}
         ${l.horario ? `<dt>${u.horario}</dt><dd>${l.horario}</dd>` : ""}
@@ -214,9 +233,25 @@
         ${c.telefone ? `<a class="botao contorno" href="${telefone(c.telefone)}" aria-label="${attr(u.ligar + ": " + l.nome)}">${ico("telefone")}${u.ligar}</a>` : ""}
         ${c.instagram ? `<a class="botao contorno" href="${attr(c.instagram)}" ${fora} aria-label="${attr("Instagram: " + l.nome)}">${ico("instagram")}${u.instagram}</a>` : ""}</div>
     </div></article>`; };
-  const abasComer = (atual) => abas([["comer", T().comer.abas.comer], ["beber", T().comer.abas.beber]], atual);
-  const comer = () => topo(T().comer.titulo) + abasComer("comer") + `<div class="lugares">${T().comer.comer.map(estabelecimento).join("")}</div>`;
-  const beber = () => topo(T().comer.titulo) + abasComer("beber") + `<p class="intro">${T().comer.beberIntro}</p><div class="lugares">${T().comer.beber.map(estabelecimento).join("")}</div>`;
+  const abasComer = (atual) => abas([["comer", T().comer.abas.comer], ["beber", T().comer.abas.beber], ["delivery", T().comer.abas.delivery]], atual);
+  const comer = () => topo(T().comer.titulo) + abasComer("comer") + `<div class="lugares">${favoritosPrimeiro(T().comer.comer).map(estabelecimento).join("")}</div>`;
+  const beber = () => topo(T().comer.titulo) + abasComer("beber") + `<p class="intro">${T().comer.beberIntro}</p><div class="lugares">${favoritosPrimeiro(T().comer.beber).map(estabelecimento).join("")}</div>`;
+
+  function delivery() {
+    const t = T().comer, u = T().ui;
+    const entrega = C.endereco + (App.quarto ? ", " + App.preencher(t.enderecoQuarto, { quarto: App.quarto }) : "") + ". " + t.enderecoReferencia + ".";
+    return topo(t.titulo) + abasComer("delivery") + `
+      <section class="ifood"><h2>${t.ifoodTitulo}</h2><p>${t.ifoodTexto}</p>
+        ${C.ifood ? `<a class="botao" href="${attr(C.ifood)}" ${fora}>${ico("comer")}${t.ifoodBotao}</a>` : ""}</section>
+      <section class="entrega"><h2>${t.enderecoTitulo}</h2><p>${entrega}</p>
+        <button class="botao contorno" type="button" data-copiar="${attr(entrega)}" data-aviso="copiado">${ico("copiar")}<span>${u.copiar}</span></button></section>
+      <h2 class="titulo-lista">${t.deliveryTitulo}</h2><p>${t.deliveryTexto}</p>
+      <ul class="pedidos">${t.delivery.map((d) => { const c = (C.delivery || {})[d.id]; if (!c) return ""; return `
+        <li><p><strong>${c.nome}</strong>${d.tipo ? `<span>${d.tipo}</span>` : ""}${c.telefone ? `<span>${c.telefone}</span>` : ""}</p><div class="botoes">
+          ${c.whatsapp ? `<a class="botao" href="${attr(`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(t.deliveryMsg)}`)}" ${fora} aria-label="${attr("WhatsApp: " + c.nome)}">${ico("whatsapp")}WhatsApp</a>` : ""}
+          ${c.telefone && !c.whatsapp ? `<a class="botao contorno" href="${telefone(c.telefone)}" aria-label="${attr(u.ligar + ": " + c.nome)}">${ico("telefone")}${u.ligar}</a>` : ""}
+          ${c.instagram ? `<a class="botao contorno" href="${attr(c.instagram)}" ${fora} aria-label="${attr("Instagram: " + c.nome)}">${ico("instagram")}Instagram</a>` : ""}</div></li>`; }).join("")}</ul>`;
+  }
 
   // ---------- Ajuda ----------
   function ajuda() {
@@ -266,7 +301,8 @@
     regras: [regras, "hospedagem", "hospedagem"], saber: [saber, "hospedagem", "hospedagem"], quartos: [quartos, "hospedagem", "hospedagem"],
     anfitrioes: [anfitrioes, "hospedagem", "hospedagem"], localizacao: [localizacao, "hospedagem", "hospedagem"], faq: [faq, "hospedagem", "hospedagem"],
     explorar: [explorar, "inicio", "explorar"], passeios: [passeios, "inicio", "explorar"], transporte: [transporte, "inicio", "explorar"],
-    comer: [comer, "inicio", "comer"], beber: [beber, "inicio", "comer"], perto: [perto, "inicio", "explorar"],
+    mare: [() => App.mareTela(topo), "passeios", "explorar"],
+    comer: [comer, "inicio", "comer"], beber: [beber, "inicio", "comer"], delivery: [delivery, "inicio", "comer"], perto: [perto, "inicio", "explorar"],
     ajuda: [ajuda, "inicio", "ajuda"], avaliacoes: [avaliacoes, "inicio", "inicio"], volte: [volte, "avaliacoes", "inicio"]
   };
 })(window.App = window.App || {});
